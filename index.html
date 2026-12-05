@@ -178,6 +178,54 @@
   body:has(#devCard.hide) .nav a[href="#devCard"]{ display:none; }
   body:has(#xferCard.hide) .nav a[href="#xferCard"]{ display:none; }
   body:has(#ipCard.hide) .nav a[href="#ipCard"]{ display:none; }
+  /* ---------- Sticks directory (professional view) ---------- */
+  .sumgrid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:6px 0 12px; }
+  .sumc{ background:var(--bg2); border:1px solid var(--line); border-radius:13px; padding:9px 6px 8px; text-align:center; cursor:pointer; user-select:none; transition:border-color .15s; }
+  .sumc:active{ transform:scale(.97); }
+  .sumc .n{ font-size:20px; font-weight:900; line-height:1.1; }
+  .sumc .l{ font-size:10px; font-weight:800; color:var(--mut); letter-spacing:.5px; text-transform:uppercase; margin-top:3px; }
+  .sumc.sel{ border-color:var(--blue); box-shadow:0 0 0 2px rgba(77,163,255,.25); }
+  .vip{ background:var(--bg2); border:1px solid var(--line2); border-radius:14px; padding:10px 12px; margin:0 0 10px; }
+  .vip .vh{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:13px; }
+  .vip .vrow{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line); margin-top:6px; font-size:13px; }
+  .vip .vrow .vn{ flex:1; min-width:0; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vip .vrow .vi{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; color:var(--mut); }
+  .fchips{ display:flex; gap:6px; overflow-x:auto; padding:2px 0 4px; margin:8px 0 2px; scrollbar-width:none; }
+  .fchips::-webkit-scrollbar{ display:none; }
+  .fchip{ flex:0 0 auto; font-size:12px; font-weight:800; padding:7px 11px; border-radius:999px; background:var(--card2); color:var(--ink); border:1px solid var(--line2); }
+  .fchip.sel{ background:rgba(77,163,255,.18); border-color:var(--blue); color:#CFE4FF; }
+  .scard{ background:var(--bg2); border:1px solid var(--line); border-left:4px solid var(--on); border-radius:14px; padding:12px; margin:10px 0; }
+  .scard.r-master{ border-left-color:#F5C542; } .scard.r-owner{ border-left-color:#A78BFA; } .scard.s-off{ border-left-color:var(--off); opacity:.92; }
+  .scard .shead{ display:flex; align-items:flex-start; gap:10px; }
+  .scard .who{ font-size:16.5px; font-weight:900; line-height:1.25; word-break:break-word; }
+  .scard .who.noname{ color:#FF8FA3; }
+  .scard .sid{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; color:var(--mut); margin-top:3px; letter-spacing:.3px; }
+  .scard .badges{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  .bdg{ display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; letter-spacing:.5px; text-transform:uppercase; white-space:nowrap; }
+  .bdg.master{ background:rgba(245,197,66,.16); color:#F5C542; box-shadow:inset 0 0 0 1px rgba(245,197,66,.4); }
+  .bdg.owner{ background:rgba(167,139,250,.16); color:#C4B5FD; box-shadow:inset 0 0 0 1px rgba(167,139,250,.4); }
+  .bdg.tech{ background:rgba(77,163,255,.15); color:#93C5FD; box-shadow:inset 0 0 0 1px rgba(77,163,255,.35); }
+  .bdg.full{ background:rgba(148,163,184,.14); color:#CBD5E1; }
+  .bdg.prep{ background:rgba(34,211,238,.13); color:#67E8F9; } .bdg.report{ background:rgba(244,114,182,.13); color:#F9A8D4; }
+  .bdg.off{ background:rgba(255,93,115,.16); color:#FF8FA3; box-shadow:inset 0 0 0 1px rgba(255,93,115,.4); }
+  .bdg.mode{ background:rgba(124,58,237,.16); color:#C4B5FD; }
+  .scard .live{ font-size:12.5px; margin-top:9px; color:var(--mut); line-height:1.5; }
+  .scard .live b{ color:var(--ink); }
+  .vchips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .vchip{ font-size:11px; font-weight:800; padding:3px 8px; border-radius:8px; background:rgba(140,160,230,.08); color:var(--mut); }
+  .vchip.ok{ background:rgba(0,229,138,.12); color:var(--on); } .vchip.old{ background:rgba(255,176,32,.14); color:#FFB020; }
+  details.manage{ margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  details.manage summary{ list-style:none; cursor:pointer; font-size:12.5px; font-weight:800; color:var(--blue); user-select:none; }
+  details.manage summary::-webkit-details-marker{ display:none; }
+  details.manage[open] summary{ margin-bottom:10px; }
+  details.manage .ctrls{ margin-bottom:10px; }
+  .editbtn{ background:rgba(77,163,255,.12); color:#93C5FD; font-size:12px; padding:5px 9px; border-radius:9px; flex:0 0 auto; }
+  /* key pool card */
+  .kgrid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .kgrid .sumc{ cursor:default; }
+  .kbar{ display:flex; height:8px; border-radius:99px; overflow:hidden; margin-top:12px; background:rgba(140,160,230,.12); }
+  .kwarn{ margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(255,93,115,.14); border:1px solid rgba(255,93,115,.45); color:#FFB3BF; font-weight:800; font-size:13px; }
+  body:has(#keyCard.hide) .nav a[href="#keyCard"]{ display:none; }
   .xferItem{ margin-top:12px; padding:12px; border-radius:14px; background:var(--bg2); border:1px solid var(--line2); }
   .xferItem .xferName{ margin:0 0 8px; }
 </style>
@@ -200,6 +248,7 @@
       <a href="#secMaster">&#128377;&#65039; Master</a>
       <a href="#secStart">&#128640; Start</a>
       <a href="#secSticks">&#128190; Sticks</a>
+      <a href="#keyCard">&#128273; Keys</a>
       <a href="#allocCard">&#128100; Allocation</a>
       <a href="#devCard">&#128421;&#65039; Devices</a>
       <a href="#xferCard">&#128228; Transferred</a>
@@ -314,6 +363,24 @@
       <div class="sec">
         <div class="srow">
           <div>
+            <div class="sname">&#128737;&#65039; SAFE PCs (aapke apne PC)</div>
+            <div class="tiny" id="safeState" style="margin-top:5px">&mdash;</div>
+          </div>
+        </div>
+        <div id="safeList"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input id="safeId" placeholder="MAC ya Board ID" autocapitalize="characters" autocorrect="off" style="flex:1.3"/>
+          <input id="safeName" placeholder="Naam (jaise Mera PC)" style="flex:1"/>
+        </div>
+        <button class="green" id="btnSafeAdd" style="width:100%;margin-top:8px">&#128737;&#65039;&nbsp; ADD SAFE PC</button>
+        <details class="help"><summary>Info</summary>
+          <div class="tiny">Is list ke PC par tool <b>kabhi self-delete nahi hota</b> (stick OFF, galat network, copy stick &mdash; kuch bhi ho), aur <b>safai / Sysprep / partition / uninstall / Auto Pilot / Batch</b> wahan <b>band</b> rehte hain &mdash; aapka data hamesha safe.<br><br><b>MAC / Board ID kahan milega:</b> us PC par tool kholo, Activity Log ki shuru ki line: <b>This PC MAC: ... | Board ID: ...</b>. Koi bhi ek (ya dono) yahan daal do. Board ID kabhi nahi badalta (sabse pakka).<br><br>Tool ye list stick par yaad rakhta hai, isliye internet na ho tab bhi PC safe rehta hai. VM (VMware) ko yahan <b>mat</b> daalo &mdash; wahan poora test chalna chahiye.</div>
+        </details>
+      </div>
+
+      <div class="sec">
+        <div class="srow">
+          <div>
             <div class="sname">&#128452; Server Key Pool (Windows activation)</div>
             <div class="tiny" id="spState" style="margin-top:5px">&mdash;</div>
           </div>
@@ -369,6 +436,27 @@
       </details>
     </div>
 
+    <div class="card hide" id="keyCard">
+      <div class="head"><div class="ctitle"><span class="ic">&#128273;</span> <span>Windows Key Pool (server)</span></div></div>
+      <div class="tiny" id="keyFrom" style="margin-top:6px"></div>
+      <div class="kgrid">
+        <div class="sumc"><div class="n" id="kLeft" style="color:#4DA3FF">-</div><div class="l">Bachi</div></div>
+        <div class="sumc"><div class="n" id="kOk" style="color:#00E58A">-</div><div class="l">Success</div></div>
+        <div class="sumc"><div class="n" id="kBad" style="color:#FF5D73">-</div><div class="l">Invalid / Used</div></div>
+        <div class="sumc"><div class="n" id="kTot">-</div><div class="l">Total</div></div>
+      </div>
+      <div class="kbar"><div id="kbOk" style="background:#00E58A"></div><div id="kbBad" style="background:#FF5D73"></div><div id="kbLeft" style="background:#4DA3FF"></div></div>
+      <div id="keyWarn" class="kwarn hide"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+        <span class="tiny" style="flex:1">&#128276; Alert jab bachi keys isse kam hon:</span>
+        <input id="keyLow" type="number" min="1" style="width:90px;padding:9px 10px;font-size:14px"/>
+        <button class="blue" id="btnKeyLow" style="flex:0 0 auto;padding:9px 14px">Save</button>
+      </div>
+      <details class="help"><summary>Info</summary>
+        <div class="tiny">Server pool ki keys ki ginti. Master stick (ya Server Pool mode wala PC) har ~3 minute mein yeh ginti bhejta hai. Bachi keys limit se kam hon to yahan <b>laal chetavani</b> aur phone par <b>notification</b> (din mein ek baar) aata hai &mdash; Notifications ON hone chahiye.</div>
+      </details>
+    </div>
+
     <div class="card" id="secSticks">
       <div class="ctitle" style="margin-bottom:10px"><span class="ic">&#128190;</span> Sticks</div>
       <details class="help" style="margin-top:0"><summary>Buttons &amp; Mode guide</summary>
@@ -387,6 +475,11 @@
           <div style="margin-top:8px"><b>Mode</b> = lock this stick to: <b>AutoPilot</b>, <b>Sysprep&nbsp;(TRCC)</b> or <b>Batch</b>. Whatever you pick, the stick <b>runs that mode by itself</b> as soon as it is plugged in (zero-click, with a cancel countdown). <b>&mdash;&nbsp;(manual)</b> = the tool's own default. Until you change it here, the stick keeps running that.</div>
         </div>
       </details>
+      <div class="sumgrid" id="stkSum"></div>
+      <div id="stkVip"></div>
+      <input id="stkSearch" type="text" placeholder="&#128269;  Naam, Stick ID, PC naam ya IP se dhoondho..." autocomplete="off" autocapitalize="off" autocorrect="off"/>
+      <div class="fchips" id="stkFilters"></div>
+      <div class="tiny" id="stkCount" style="margin:2px 2px 0"></div>
       <div id="list"></div>
       <div class="status" id="status"></div>
       <div class="sec">
@@ -474,9 +567,9 @@
   <div class="unkRow"><button class="muted" id="btnUnkLater" style="background:var(--card2);border:1px solid var(--line2)">Later</button></div></div></div>
 <script>
 const SKEY='tpm_ctrl_cfg';
-let cfg={owner:'',repo:'',branch:'main',path:'control.json',pat:'',devRepo:'',devPat:'',tokenExpiry:'',officeIp:'',notify:false};
+let cfg={owner:'',repo:'',branch:'main',path:'control.json',pat:'',devRepo:'',devPat:'',tokenExpiry:'',officeIp:'',notify:false,keyLow:20};
 function devToken(){ return (cfg.devPat && cfg.devPat.trim()) ? cfg.devPat.trim() : cfg.pat; }
-let data={all:'ON',default:'ON',owners:[],sticks:{},notes:{},roles:{},pw:{},adminpw:'',linkpw:'',log:{},mode:{},netlock:'OFF',netallow:[],anywhere:{},master:{},onlinedrv:{},allowupdate:{},serverpool:''};
+let data={all:'ON',default:'ON',owners:[],sticks:{},notes:{},roles:{},pw:{},adminpw:'',linkpw:'',log:{},mode:{},netlock:'OFF',netallow:[],anywhere:{},master:{},onlinedrv:{},allowupdate:{},serverpool:'',safepcs:{}};
 let sha=null;
 
 async function sha256hex(str){
@@ -509,7 +602,7 @@ function showSetup(sh){ $('setup').classList.toggle('hide',!sh); $('main').class
 async function ghGet(){
   const r=await fetch(api()+'?ref='+encodeURIComponent(cfg.branch)+'&t='+Date.now(),
     {headers:{'Authorization':'token '+cfg.pat,'Accept':'application/vnd.github+json'}});
-  const DEF={all:'ON',default:'ON',owners:[],sticks:{},notes:{},roles:{},pw:{},adminpw:'',linkpw:'',log:{},mode:{},netlock:'OFF',netallow:[],anywhere:{},master:{},onlinedrv:{},allowupdate:{},serverpool:''};
+  const DEF={all:'ON',default:'ON',owners:[],sticks:{},notes:{},roles:{},pw:{},adminpw:'',linkpw:'',log:{},mode:{},netlock:'OFF',netallow:[],anywhere:{},master:{},onlinedrv:{},allowupdate:{},serverpool:'',safepcs:{}};
   if(r.status===401){ window._tokDead=true; try{ renderTokenWarn(); }catch(e){} }
   else { window._tokDead=false; try{ renderTokenWarn(); }catch(e){} }
   if(r.status===404){ sha=null; return Object.assign({},DEF); }
@@ -586,6 +679,7 @@ function render(){
   const ap=$('apState'); if(ap){ ap.textContent=data.adminpw?'Set (SERVER/EMAIL locked on all sticks)':'Not set (no lock)'; }
   const lp=$('lpState'); if(lp){ lp.textContent=data.linkpw?'Set (advanced tools locked on all sticks)':'Not set (no lock)'; }
   const ws=$('wlState'); if(ws){ ws.innerHTML = wl ? '<span class="pill on">ON — unknown/copied stick auto-deletes</span>' : '<span class="pill off">OFF — any stick will run</span>'; }
+  try{ renderSafePcs(); }catch(e){}
   const spV=String(data.serverpool||'').toUpperCase();
   const sps=$('spState'); if(sps){ sps.innerHTML = spV==='ON' ? '<span class="pill on">ON &mdash; server key pool (set from app)</span>' : spV==='OFF' ? '<span class="pill off">OFF &mdash; normal/local keys (set from app)</span>' : '<span class="pill" style="background:rgba(148,163,184,.18);color:#CBD5E1">MASTER BUTTON decides</span>'; }
   ['spOn','spOff','spMaster'].forEach(id=>{ const b=$(id); if(b){ const act=(id==='spOn'&&spV==='ON')||(id==='spOff'&&spV==='OFF')||(id==='spMaster'&&!spV); b.style.opacity=act?'1':'.45'; b.style.outline=act?'2px solid #fff':'none'; } });
@@ -593,56 +687,147 @@ function render(){
   const nlt=$('nlToggle'); if(nlt){ nlt.className='toggle '+(nlOn?'on':'off'); }
   const nls=$('nlState'); if(nls){ nls.innerHTML = nlOn ? '<span class="pill on">ON — only allowed networks (wrong = WIPE)</span>' : '<span class="pill off">OFF — runs on any network</span>'; }
   const na=$('txtNetAllow'); if(na && document.activeElement!==na){ na.value=(data.netallow||[]).join(', '); }
-  const ids=Object.keys(data.sticks);
-  const list=$('list'); list.innerHTML='';
-  if(ids.length===0){ list.innerHTML='<div class="tiny">No sticks yet. Add one below.</div>'; }
-  ids.sort().forEach(id=>{
-    const st=(data.sticks[id]||'ON').toUpperCase();
-    const note=data.notes[id]||'';
+  try{ renderSticks(); }catch(e){ console.error(e); }
+  try{ renderAllocation(); }catch(e){}
+}
+// ================= STICKS DIRECTORY (who uses which stick) =================
+let _stkFilter='all';
+function devMap(){ const m={}; (_lastDevices||[]).forEach(d=>{ const id=String(d.stickId||'').toUpperCase(); if(!id) return; if(!m[id] || (d.lastSeen||0)>(m[id].lastSeen||0)) m[id]=d; }); return m; }
+function latestOf(arr,key,cmp){ let best=null; (arr||[]).forEach(d=>{ const v=d[key]; if(v===undefined||v===null||v==='') return; if(best===null || cmp(v,best)>0) best=v; }); return best; }
+function stickInfo(id,dm,latestRules,latestBuild){
+  const st=(String(data.sticks[id]||'ON')).toUpperCase();
+  const owners=(data.owners||[]).map(x=>String(x).toUpperCase());
+  const isOwner=owners.includes(id);
+  const isMaster=!!(data.master&&String(data.master[id]||'OFF').toUpperCase()==='ON');
+  const role=((data.roles&&data.roles[id])||'full').toLowerCase();
+  const name=(data.notes&&data.notes[id])?String(data.notes[id]).trim():'';
+  const d=dm[id]||null; const now=Math.floor(Date.now()/1000);
+  const online=!!(d && (now-(d.lastSeen||0))<900);
+  const rv=(d && d.rulesVer!==undefined && d.rulesVer!==null)?Number(d.rulesVer):null;
+  const oldRules=!!(d && latestRules && (rv===null || rv<latestRules));
+  const oldTool=!!(d && latestBuild && (!d.build || String(d.build)<String(latestBuild)));
+  return {id,st,isOwner,isMaster,role,name,d,online,rv,oldRules,oldTool};
+}
+function matchFilter(x){
+  switch(_stkFilter){
+    case 'master': return x.isMaster;
+    case 'owner': return x.isOwner;
+    case 'tech': return x.role==='technician';
+    case 'off': return x.st==='OFF';
+    case 'online': return x.online;
+    case 'oldtool': return x.oldTool;
+    case 'oldrules': return x.oldRules;
+    case 'noname': return !x.name;
+    default: return true;
+  }
+}
+function setStkFilter(f){ _stkFilter=(_stkFilter===f && f!=='all')?'all':f; renderSticks(); }
+function renderSticks(){
+  const list=$('list'); if(!list) return;
+  const ids=Object.keys(data.sticks||{}).map(x=>String(x).toUpperCase());
+  const dm=devMap();
+  const latestRules=latestOf(_lastDevices,'rulesVer',(a,b)=>Number(a)-Number(b));
+  const latestBuild=latestOf(_lastDevices,'build',(a,b)=>String(a).localeCompare(String(b)));
+  const all=ids.map(id=>stickInfo(id,dm,latestRules?Number(latestRules):null,latestBuild));
+  // ---- summary tiles ----
+  const cnt={all:all.length, master:all.filter(x=>x.isMaster).length, owner:all.filter(x=>x.isOwner).length, tech:all.filter(x=>x.role==='technician').length,
+             off:all.filter(x=>x.st==='OFF').length, online:all.filter(x=>x.online).length, noname:all.filter(x=>!x.name).length, oldrules:all.filter(x=>x.oldRules).length};
+  const tile=(f,n,l,col)=>`<div class="sumc ${_stkFilter===f?'sel':''}" data-sf="${f}"><div class="n" style="color:${col}">${n}</div><div class="l">${l}</div></div>`;
+  $('stkSum').innerHTML=tile('all',cnt.all,'Total','#EEF2FF')+tile('master',cnt.master,'&#128081; Master','#F5C542')+tile('owner',cnt.owner,'&#11088; Owner','#C4B5FD')+tile('tech',cnt.tech,'Technician','#93C5FD')
+    +tile('online',cnt.online,'&#128994; Online','#00E58A')+tile('off',cnt.off,'&#9940; OFF','#FF8FA3')+tile('noname',cnt.noname,'Bina naam',cnt.noname?'#FF8FA3':'#8E9AC0')+tile('oldrules',cnt.oldrules,'Purane rules',cnt.oldrules?'#FFB020':'#8E9AC0');
+  $('stkSum').querySelectorAll('[data-sf]').forEach(t=>t.onclick=()=>setStkFilter(t.dataset.sf));
+  // ---- Master list + Owner list ----
+  const vipBox=(title,arr,col)=>{
+    if(!arr.length) return `<div class="vip"><div class="vh" style="color:${col}">${title} <span class="tiny" style="margin-left:auto">koi nahi</span></div></div>`;
+    return `<div class="vip"><div class="vh" style="color:${col}">${title} <span class="pill" style="margin-left:auto;background:rgba(140,160,230,.12);color:var(--ink)">${arr.length}</span></div>`
+      + arr.map(x=>`<div class="vrow"><span class="dot" style="background:${x.online?'#00E58A':(x.d?'#FFB020':'#5A6490')}"></span><span class="vn">${x.name?esc(x.name):'<span style="color:#FF8FA3">naam nahi</span>'}</span><span class="vi">${esc(x.id)}</span></div>`).join('')+`</div>`;
+  };
+  $('stkVip').innerHTML=vipBox('&#128081; MASTER LIST', all.filter(x=>x.isMaster).sort((a,b)=>a.name.localeCompare(b.name)), '#F5C542')
+                       +vipBox('&#11088; OWNER LIST', all.filter(x=>x.isOwner).sort((a,b)=>a.name.localeCompare(b.name)), '#C4B5FD');
+  // ---- filter chips ----
+  const F=[['all','Sab'],['master','&#128081; Master'],['owner','&#11088; Owner'],['tech','Technician'],['off','OFF'],['online','Online'],['oldtool','Purana tool'],['oldrules','Purane rules'],['noname','Bina naam']];
+  $('stkFilters').innerHTML=F.map(([f,t])=>`<button class="fchip ${_stkFilter===f?'sel':''}" data-ff="${f}">${t}</button>`).join('');
+  $('stkFilters').querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>setStkFilter(b.dataset.ff));
+  const sb=$('stkSearch'); if(sb && !sb._wired){ sb._wired=true; sb.addEventListener('input',()=>renderSticks()); }
+  const q=((sb&&sb.value)||'').trim().toLowerCase();
+  // ---- list ----
+  let rows=all.filter(matchFilter).filter(x=>{
+    if(!q) return true;
+    const hay=[x.id,x.name,x.d&&x.d.name,x.d&&x.d.ip,x.d&&x.d.user,x.role].map(v=>String(v||'').toLowerCase()).join(' ');
+    return hay.indexOf(q)>=0;
+  });
+  const rank=x=>x.isMaster?0:(x.isOwner?1:(x.st==='OFF'?3:2));
+  rows.sort((a,b)=>rank(a)-rank(b) || (a.name?0:1)-(b.name?0:1) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  $('stkCount').textContent=(rows.length===all.length)?(all.length+' sticks'):(rows.length+' / '+all.length+' sticks dikh rahi hain');
+  list.innerHTML='';
+  if(all.length===0){ list.innerHTML='<div class="tiny">No sticks yet. Add one below.</div>'; }
+  else if(rows.length===0){ list.innerHTML='<div class="allocEmpty">Koi stick match nahi hui.</div>'; }
+  const roleName={full:'Full',technician:'Technician',prep:'Prep only',report:'Report only'};
+  rows.forEach(x=>{
+    const id=x.id, st=x.st, isOwner=x.isOwner, isMaster=x.isMaster, role=x.role, d=x.d;
     const hasPw=!!(data.pw&&data.pw[id]);
-    const isOwner=(data.owners||[]).map(x=>String(x).toUpperCase()).includes(id);
-    const role=((data.roles&&data.roles[id])||'full').toLowerCase();
     const logHidden=!!(data.log&&String(data.log[id]||'ON').toUpperCase()==='OFF');
     const isAnywhere=!!(data.anywhere&&String(data.anywhere[id]||'OFF').toUpperCase()==='ON');
-    const isMaster=!!(data.master&&String(data.master[id]||'OFF').toUpperCase()==='ON');
     const roleOpts=['full','technician','prep','report'].map(r=>`<option value="${r}" ${role===r?'selected':''}>${({full:'Full',technician:'Technician (no activation)',prep:'Prep only',report:'Report only'})[r]}</option>`).join('');
     let modeV=((data.mode&&data.mode[id])||'').toLowerCase();
-    if(modeV==='normal'||modeV==='no'||modeV==='nosysprep') modeV='autopilot';   // old value -> AutoPilot
+    if(modeV==='normal'||modeV==='no'||modeV==='nosysprep') modeV='autopilot';
     const modeOpts=[['','Mode: — (manual)'],['autopilot','Mode: AutoPilot'],['sysprep','Mode: Sysprep (TRCC)'],['batch','Mode: Batch']].map(([v,t])=>`<option value="${v}" ${modeV===v?'selected':''}>${t}</option>`).join('');
-    const modePill = modeV==='batch'?'<span class="pill" style="background:rgba(124,58,237,.18);color:#C4B5FD;margin-left:6px">BATCH</span>' : modeV==='sysprep'?'<span class="pill" style="background:rgba(239,68,68,.15);color:#FCA5A5;margin-left:6px">SYSPREP</span>' : modeV==='autopilot'?'<span class="pill" style="background:rgba(37,99,235,.18);color:#93C5FD;margin-left:6px">AUTO</span>' : '';
     const odv=data.onlinedrv&&data.onlinedrv[id]!==undefined?data.onlinedrv[id]:true;
-    const odvPill=odv?'<span class="pill" style="background:rgba(96,165,250,.18);color:#93C5FD;margin-left:6px">ONLINE DRV</span>':'';
     const canUpdate=!!(data.allowupdate&&String(data.allowupdate[id]||'OFF').toUpperCase()==='ON');
-    const updPill=canUpdate?'<span class="pill" style="background:rgba(0,245,160,.16);color:#00F5A0;margin-left:6px">UPDATE ✓</span>':'';
-    const row=document.createElement('div'); row.className='stick';
-    row.innerHTML=`
-      <div class="top">
-        <div class="grow">
-          <div class="id">${id} ${isOwner?'<span class="pill own">OWNER</span>':''} ${hasPw?'<span title="password set">&#128274;</span>':''}${modePill}${odvPill}${updPill}</div>
-          ${note?`<div class="note">${note}</div>`:''}
-          ${isOwner?'<div class="note" style="margin-top:4px">Master copy — fully exempt (never blocked / deleted)</div>':''}
+    // badges
+    let bd='';
+    if(isMaster) bd+='<span class="bdg master">&#128081; Master</span>';
+    if(isOwner) bd+='<span class="bdg owner">&#11088; Owner</span>';
+    bd+=`<span class="bdg ${role==='technician'?'tech':(role==='prep'?'prep':(role==='report'?'report':'full'))}">${roleName[role]||role}</span>`;
+    if(st==='OFF') bd+='<span class="bdg off">&#9940; OFF / Delete</span>';
+    if(modeV) bd+=`<span class="bdg mode">${({autopilot:'AutoPilot',sysprep:'Sysprep',batch:'Batch'})[modeV]||modeV}</span>`;
+    if(hasPw) bd+='<span class="bdg full">&#128274; Password</span>';
+    if(isAnywhere) bd+='<span class="bdg full">&#127760; Anywhere</span>';
+    // live line
+    let live;
+    if(!d) live='<span style="color:#8FA3C8">&#9675; Abhi tak check-in nahi hua (tool is stick se online nahi chala)</span>';
+    else if(x.online) live=`<span style="color:#00E58A;font-weight:800">&#9679; Online abhi</span> &middot; PC <b>${esc(d.name||'-')}</b>${d.ip?' &middot; '+esc(d.ip):''}`;
+    else live=`<span style="color:#FFB020">&#9679; Last seen ${ago(d.lastSeen)}</span> &middot; PC <b>${esc(d.name||'-')}</b>${d.lastSeenText?' &middot; '+esc(d.lastSeenText):''}`;
+    let vc='';
+    if(d){
+      vc+=`<span class="vchip ${x.oldTool?'old':''}">Tool ${esc(d.version||'?')}${d.build?' &middot; '+esc(d.build):''}${x.oldTool?' &#9888; purana':''}</span>`;
+      if(x.rv!==null) vc+=`<span class="vchip ${x.oldRules?'old':'ok'}">Rules v${x.rv} ${x.oldRules?'&#9888; purane':'&#10003;'}</span>`;
+      else vc+=`<span class="vchip ${latestRules?'old':''}">Rules &mdash;${latestRules?' &#9888; purana tool':''}</span>`;
+    }
+    const card=document.createElement('div');
+    card.className='scard'+(isMaster?' r-master':(isOwner?' r-owner':''))+(st==='OFF'?' s-off':'');
+    card.innerHTML=`
+      <div class="shead">
+        <div style="flex:1;min-width:0">
+          <div class="who ${x.name?'':'noname'}">${x.name?esc(x.name):'&#9888; Naam nahi diya'}</div>
+          <div class="sid">${esc(id)}</div>
         </div>
-        ${isOwner?'':`<span class="pill ${st==='OFF'?'off':'on'}">${st==='OFF'?'DELETE':'ON'}</span>
-        <button class="toggle ${st==='OFF'?'off':'on'}" data-id="${id}"><span class="knob"></span></button>`}
+        <button class="editbtn" data-name="${esc(id)}" title="Naam (kiski stick) badlo">&#9998; Naam</button>
+        ${isOwner?'':`<button class="toggle ${st==='OFF'?'off':'on'}" data-id="${esc(id)}" title="ON = allowed · OFF = blocked (tool deletes itself)"><span class="knob"></span></button>`}
       </div>
-      <div class="ctrls">
-        ${isOwner?'':`<select class="rolesel" data-role="${id}" style="flex:1;min-width:130px">${roleOpts}</select>`}
-        <select class="rolesel" data-mode="${id}" style="flex:1;min-width:150px" title="Lock this stick to this mode — it runs by itself as soon as it is plugged in (zero-click)">${modeOpts}</select>
-      </div>
-      <div class="acts">
-        <button class="iconbtn" data-own="${id}" title="mark as owner" style="color:${isOwner?'#FFD27A':'#5A6490'}">&#9812;</button>
-        <button class="iconbtn" data-lock="${id}" title="device password" style="color:${hasPw?'#FFD27A':'#8FA3C8'}">&#128273;</button>
-        <button class="iconbtn" data-log="${id}" title="Activity Log ${logHidden?'HIDDEN on this stick':'visible on this stick'}" style="color:${logHidden?'#5A6490':'#00E58A'}">${logHidden?'&#128584;':'&#128065;'}</button>
-        <button class="iconbtn" data-anywhere="${id}" title="Anywhere ${isAnywhere?'ON — runs on ANY network':'OFF — network-locked'}" style="opacity:${isAnywhere?'1':'0.3'};${isAnywhere?'background:rgba(0,229,138,.22);border:1px solid #00E58A;border-radius:8px':'background:transparent;border:1px solid transparent'}">&#127760;</button>
-        <button class="iconbtn" data-master="${id}" title="Master ${isMaster?'ON — PROTECTED, never wiped (until you remove this)':'OFF — normal (can be wiped by rules)'}" style="opacity:${isMaster?'1':'0.3'};${isMaster?'background:rgba(90,169,255,.22);border:1px solid #5AA9FF;border-radius:8px':'background:transparent;border:1px solid transparent'}">&#128737;</button>
-        <button class="iconbtn" data-odv="${id}" title="Online Driver Check ${odv?'ON — driver check runs online':'OFF — offline driver install only'}" style="opacity:${odv?'1':'0.3'};padding:4px 8px;font-size:12px;font-weight:800;${odv?'background:rgba(96,165,250,.22);border:1px solid #60A5FA;border-radius:8px;color:#93C5FD':'background:transparent;border:1px solid transparent;color:#5A6490'}">DRV</button>
-        <button class="iconbtn" data-upd="${id}" title="Tool Update ${canUpdate?'ALLOWED — technician can update from server':'BLOCKED — update not allowed'}" style="opacity:${canUpdate?'1':'0.3'};padding:4px 8px;font-size:12px;font-weight:800;${canUpdate?'background:rgba(0,245,160,.22);border:1px solid #00F5A0;border-radius:8px;color:#00F5A0':'background:transparent;border:1px solid transparent;color:#5A6490'}">UPD</button>
-        <button class="iconbtn x" data-del="${id}" title="remove" style="margin-left:auto">&times;</button>
-      </div>`;
-    list.appendChild(row);
+      <div class="badges">${bd}</div>
+      <div class="live">${live}</div>
+      ${vc?`<div class="vchips">${vc}</div>`:''}
+      <details class="manage"><summary>&#9881; Manage (role, mode, password, master...)</summary>
+        <div class="ctrls">
+          ${isOwner?'':`<select class="rolesel" data-role="${esc(id)}" style="flex:1;min-width:130px">${roleOpts}</select>`}
+          <select class="rolesel" data-mode="${esc(id)}" style="flex:1;min-width:150px" title="Lock this stick to this mode — it runs by itself as soon as it is plugged in (zero-click)">${modeOpts}</select>
+        </div>
+        <div class="acts">
+          <button class="iconbtn" data-own="${esc(id)}" title="mark as owner" style="color:${isOwner?'#FFD27A':'#5A6490'}">&#9812;</button>
+          <button class="iconbtn" data-lock="${esc(id)}" title="device password" style="color:${hasPw?'#FFD27A':'#8FA3C8'}">&#128273;</button>
+          <button class="iconbtn" data-log="${esc(id)}" title="Activity Log ${logHidden?'HIDDEN on this stick':'visible on this stick'}" style="color:${logHidden?'#5A6490':'#00E58A'}">${logHidden?'&#128584;':'&#128065;'}</button>
+          <button class="iconbtn" data-anywhere="${esc(id)}" title="Anywhere ${isAnywhere?'ON — runs on ANY network':'OFF — network-locked'}" style="opacity:${isAnywhere?'1':'0.3'};${isAnywhere?'background:rgba(0,229,138,.22);border:1px solid #00E58A;border-radius:8px':'background:transparent;border:1px solid transparent'}">&#127760;</button>
+          <button class="iconbtn" data-master="${esc(id)}" title="Master ${isMaster?'ON — PROTECTED, never wiped (until you remove this)':'OFF — normal (can be wiped by rules)'}" style="opacity:${isMaster?'1':'0.3'};${isMaster?'background:rgba(245,197,66,.22);border:1px solid #F5C542;border-radius:8px':'background:transparent;border:1px solid transparent'}">&#128737;</button>
+          <button class="iconbtn" data-odv="${esc(id)}" title="Online Driver Check ${odv?'ON':'OFF'}" style="opacity:${odv?'1':'0.3'};padding:4px 8px;font-size:12px;font-weight:800;${odv?'background:rgba(96,165,250,.22);border:1px solid #60A5FA;border-radius:8px;color:#93C5FD':'background:transparent;border:1px solid transparent;color:#8FA3C8'}">DRV</button>
+          <button class="iconbtn" data-upd="${esc(id)}" title="Tool Update ${canUpdate?'ALLOWED':'BLOCKED'}" style="opacity:${canUpdate?'1':'0.3'};padding:4px 8px;font-size:12px;font-weight:800;${canUpdate?'background:rgba(0,245,160,.22);border:1px solid #00F5A0;border-radius:8px;color:#00F5A0':'background:transparent;border:1px solid transparent;color:#8FA3C8'}">UPD</button>
+          <button class="iconbtn x" data-del="${esc(id)}" title="remove" style="margin-left:auto">&times;</button>
+        </div>
+      </details>`;
+    list.appendChild(card);
   });
   list.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>toggle(b.dataset.id));
-  list.querySelectorAll('.rolesel').forEach(s=>s.onchange=()=>setRole(s.dataset.role,s.value));
+  list.querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>setRole(s.dataset.role,s.value));
   list.querySelectorAll('[data-own]').forEach(b=>b.onclick=()=>toggleOwner(b.dataset.own));
   list.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>setPw(b.dataset.lock));
   list.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>toggleLog(b.dataset.log));
@@ -652,8 +837,31 @@ function render(){
   list.querySelectorAll('[data-upd]').forEach(b=>b.onclick=()=>toggleAllowUpdate(b.dataset.upd));
   list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delStick(b.dataset.del));
   list.querySelectorAll('[data-mode]').forEach(s=>s.onchange=()=>setMode(s.dataset.mode,s.value));
-  try{ renderAllocation(); }catch(e){}
+  list.querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>setGivenTo(b.dataset.name));
 }
+// ================= KEY POOL card + low-keys alert =================
+function renderKeys(arr){
+  const card=$('keyCard'); if(!card) return;
+  let best=null; (arr||[]).forEach(d=>{ const k=d&&d.keys; if(k && typeof k.left!=='undefined' && (!best || (k.at||0)>(best.k.at||0))) best={k:k,d:d}; });
+  if(!best){ card.classList.add('hide'); return; }
+  card.classList.remove('hide');
+  const k=best.k, low=Number(cfg.keyLow||20);
+  const bad=(Number(k.invalid)||0)+(Number(k.usedup)||0);
+  $('kLeft').textContent=k.left; $('kOk').textContent=k.ok; $('kBad').textContent=bad; $('kTot').textContent=k.total;
+  const tot=Math.max(1,Number(k.total)||0);
+  $('kbOk').style.width=(100*(Number(k.ok)||0)/tot)+'%'; $('kbBad').style.width=(100*bad/tot)+'%'; $('kbLeft').style.width=(100*(Number(k.left)||0)/tot)+'%';
+  $('keyFrom').innerHTML='Update: <b>'+esc(k.atText||'')+'</b> ('+ago(k.at)+') &middot; PC '+esc(best.d.name||'-');
+  const ki=$('keyLow'); if(ki && document.activeElement!==ki) ki.value=low;
+  const w=$('keyWarn');
+  if(Number(k.left)<low){
+    w.classList.remove('hide');
+    w.innerHTML='&#9888;&#65039; Sirf <b>'+k.left+'</b> key bachi hain (limit '+low+') &mdash; nayi keys Window Key Uploader se server pool mein daaliye.';
+    const day=new Date().toISOString().slice(0,10);
+    markOrNotify(false,'keyslow:'+day+':'+low,'🔑 Keys kam hain','Server pool mein sirf '+k.left+' Windows key bachi hain (limit '+low+').');
+  } else { w.classList.add('hide'); }
+}
+if($('btnKeyLow')) $('btnKeyLow').onclick=()=>{ const v=parseInt($('keyLow').value,10); if(!(v>0)){ alert('Sahi number daaliye (jaise 20).'); return; } cfg.keyLow=v; save(); renderKeys(_lastDevices); setStatus('Key alert limit: '+v); };
+
 // Default MODE for this stick (owner locks it): '' = manual, 'autopilot' = AutoPilot (No-Sysprep combo),
 // 'sysprep' = AutoPilot - Sysprep (TRCC). The tool locks the stick to this mode AND runs it by itself on
 // plug-in (zero-click, with a cancel countdown) until you change it here.
@@ -1120,7 +1328,7 @@ async function refreshDevices(){
   if(!cfg.devRepo){ card.classList.add('hide'); try{ $('offCard').classList.add('hide'); }catch(e){} return; }
   card.classList.remove('hide');
   $('devStatus').textContent='Loading devices…'; $('devStatus').style.color='#8FA3C8';
-  try{ const _arr=await loadDevices(); _lastDevices=_arr; renderDevices(_arr); try{ renderOffline(_arr); }catch(e){} try{ renderIpAlert(_arr); }catch(e){} try{ detectNotify(_arr); }catch(e){} $('devStatus').textContent='Updated '+new Date().toLocaleTimeString(); checkUnregistered(); }
+  try{ const _arr=await loadDevices(); _lastDevices=_arr; renderDevices(_arr); try{ renderSticks(); }catch(e){} try{ renderKeys(_arr); }catch(e){} try{ renderOffline(_arr); }catch(e){} try{ renderIpAlert(_arr); }catch(e){} try{ detectNotify(_arr); }catch(e){} $('devStatus').textContent='Updated '+new Date().toLocaleTimeString(); checkUnregistered(); }
   catch(e){ $('devStatus').textContent=e.message; $('devStatus').style.color='#FF6B81'; }
 }
 
@@ -1163,6 +1371,26 @@ $('btnRestoreAll').onclick=()=>setAll('ON');
 $('btnStartAll').onclick=startAllPcs;
 $('btnClearHist').onclick=clearHistory;
 $('chkNoSleep').onchange=async()=>{ data.nosleep = $('chkNoSleep').checked; await commit('nosleep '+data.nosleep); };
+// ---- SAFE PCs (owner's own computers: never self-delete, no cleaning) ----
+function normSafeId(v){ return String(v||'').replace(/[^0-9a-zA-Z]/g,'').toUpperCase(); }
+function fmtSafeId(k){ return k.length===12 ? k.match(/.{2}/g).join('-') : k; }
+function renderSafePcs(){
+  const el=$('safeList'), stt=$('safeState'); if(!el) return;
+  const m=(data&&data.safepcs)||{}; const keys=Object.keys(m);
+  stt.innerHTML = keys.length ? '<span class="pill on">'+keys.length+' SAFE PC id &mdash; in par kabhi delete / safai nahi</span>' : '<span class="pill" style="background:rgba(148,163,184,.18);color:#CBD5E1">Koi Safe PC nahi</span>';
+  el.innerHTML = keys.map(k=>`<div class="vrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:8px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)">
+      <span style="font-size:16px">&#128737;&#65039;</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:800">${esc(m[k]||'(naam nahi)')}</div><div class="tiny" style="font-family:ui-monospace,Menlo,Consolas,monospace">${esc(fmtSafeId(k))} &middot; ${k.length===12?'MAC':'Board ID'}</div></div>
+      <button class="iconbtn x" data-safedel="${esc(k)}" title="Safe list se hatao">&times;</button></div>`).join('');
+  el.querySelectorAll('[data-safedel]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.safedel; if(!confirm((m[k]||k)+' ko SAFE list se hatana hai?\nIske baad is PC par normal rules (delete / safai) lagenge.')) return; delete data.safepcs[k]; render(); await commit('safepc remove '+k); });
+}
+if($('btnSafeAdd')) $('btnSafeAdd').onclick=async()=>{
+  const k=normSafeId($('safeId').value), n=($('safeName').value||'').trim();
+  if(!(k.length===12 || k.length>=16)){ alert('Sahi MAC (12 akshar, jaise 3C-7C-3F-12-AB-90) ya Board ID daaliye.'); return; }
+  if(!data.safepcs) data.safepcs={};
+  data.safepcs[k]=n||'Safe PC'; $('safeId').value=''; $('safeName').value='';
+  render(); await commit('safepc add '+k);
+};
 ['spOn','spOff','spMaster'].forEach(id=>{ const b=$(id); if(b){ b.onclick=async()=>{ const v=id==='spOn'?'ON':id==='spOff'?'OFF':''; if(String(data.serverpool||'').toUpperCase()===v) return; data.serverpool=v; render(); await commit('serverpool '+(v||'MASTER')); }; } });
 $('nlToggle').onclick=async()=>{ data.netlock=(String(data.netlock||'OFF').toUpperCase()==='ON')?'OFF':'ON'; render(); await commit('netlock '+data.netlock); };
 $('btnNetAllow').onclick=async()=>{ data.netallow=(($('txtNetAllow').value)||'').split(',').map(s=>s.trim()).filter(Boolean); render(); await commit('netallow'); };
