@@ -226,12 +226,32 @@
   .kbar{ display:flex; height:8px; border-radius:99px; overflow:hidden; margin-top:12px; background:rgba(140,160,230,.12); }
   .kwarn{ margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(255,93,115,.14); border:1px solid rgba(255,93,115,.45); color:#FFB3BF; font-weight:800; font-size:13px; }
   body:has(#keyCard.hide) .nav a[href="#keyCard"]{ display:none; }
+  /* ---------- app lock ---------- */
+  #lockBack{ position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; padding:20px;
+    background:radial-gradient(70% 90% at 50% 0,rgba(0,229,138,.10),transparent 70%),#070A14; }
+  #lockBack.show{ display:flex; }
+  #lockBox{ width:100%; max-width:380px; text-align:center; }
+  #lockBox .lk{ width:76px;height:76px;border-radius:22px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;
+    background:linear-gradient(145deg,#00E58A,#4DA3FF);box-shadow:0 10px 30px rgba(0,229,138,.4);color:#04110C; }
+  #lockBox h2{ margin:0 0 4px; font-size:22px; }
+  #lockPin{ text-align:center; letter-spacing:8px; font-size:22px; }
   .xferItem{ margin-top:12px; padding:12px; border-radius:14px; background:var(--bg2); border:1px solid var(--line2); }
   .xferItem .xferName{ margin:0 0 8px; }
 </style>
 </head>
 <body>
 <div id="tokWarn" style="display:none;position:sticky;top:0;z-index:50;padding:10px 14px;font-size:13px;font-weight:800;text-align:center;line-height:1.4"></div>
+<div id="lockBack"><div id="lockBox">
+  <div class="lk">&#128274;</div>
+  <h2>Taufique Control</h2>
+  <div class="tiny" id="lockMsg">Unlock to continue</div>
+  <button class="green big" id="lockBio" style="width:100%;margin-top:16px;display:none">&#128072; Unlock with fingerprint / face</button>
+  <div id="lockPinWrap" style="margin-top:12px;display:none">
+    <input id="lockPin" type="password" inputmode="numeric" placeholder="Enter PIN"/>
+    <button class="blue big" id="lockPinBtn" style="width:100%;margin-top:10px">Unlock</button>
+  </div>
+  <div class="status" id="lockErr" style="text-align:center;color:#FF8FA3;min-height:18px"></div>
+</div></div>
 
   <div class="topbar">
     <div class="head">
@@ -261,39 +281,50 @@
 
   <!-- SETTINGS -->
   <div class="card" id="setup">
-    <div class="ctitle" style="margin-bottom:6px"><span class="ic">&#9881;&#65039;</span> GitHub setup <span style="color:var(--mut);font-weight:600;font-size:12px">(ek baar)</span></div>
+    <div class="ctitle" style="margin-bottom:6px"><span class="ic">&#9881;&#65039;</span> GitHub setup <span style="color:var(--mut);font-weight:600;font-size:12px">(one time)</span></div>
     <div class="tiny" style="margin-bottom:4px">This is saved only on your phone (localStorage). It is not sent anywhere else.</div>
     <label>GitHub username (owner)</label>
-    <input id="owner" placeholder="jaise: taufique123" autocapitalize="off" autocorrect="off"/>
+    <input id="owner" placeholder="e.g. taufique123" autocapitalize="off" autocorrect="off"/>
     <label>Repository name</label>
-    <input id="repo" placeholder="jaise: tpm-control" autocapitalize="off" autocorrect="off"/>
+    <input id="repo" placeholder="e.g. tpm-control" autocapitalize="off" autocorrect="off"/>
     <label>Branch</label>
     <input id="branch" value="main" autocapitalize="off" autocorrect="off"/>
     <label>File path</label>
     <input id="path" value="control.json" autocapitalize="off" autocorrect="off"/>
     <label>Personal Access Token (PAT)</label>
     <input id="pat" type="password" placeholder="ghp_... (Contents: Read & write)" autocapitalize="off" autocorrect="off"/>
-    <label>Devices repo (optional - jaise: tpm-devices)</label>
-    <input id="devRepo" placeholder="tpm-devices (khali = Devices section off)" autocapitalize="off" autocorrect="off"/>
-    <label>Devices token (optional - tpm-devices write ke liye)</label>
-    <input id="devPat" type="password" placeholder="khali = upar wala PAT use hoga" autocapitalize="off" autocorrect="off"/>
+    <label>Devices repo (optional - e.g. tpm-devices)</label>
+    <input id="devRepo" placeholder="tpm-devices (empty = Devices section off)" autocapitalize="off" autocorrect="off"/>
+    <label>Devices token (optional - for tpm-devices write)</label>
+    <input id="devPat" type="password" placeholder="empty = the PAT above is used" autocapitalize="off" autocorrect="off"/>
     <label>Token expiry date (optional)</label>
     <input id="tokExp" type="date" autocapitalize="off" autocorrect="off"/>
-    <div class="tiny" style="margin-top:4px">Token banate waqt jo expiry date thi woh yahan daaliye - app 10 din pehle warning degi. "Never expire" ho to khaali chhodiye.</div>
+    <div class="tiny" style="margin-top:4px">Enter the expiry date you set when creating the token - the app warns 10 days before. Leave empty for "Never expire".</div>
     <label>Office IP prefixes (security)</label>
-    <input id="officeIp" placeholder="jaise: 192.168.200., 192.168.1." autocapitalize="off" autocorrect="off"/>
-    <div class="tiny" style="margin-top:4px">In IP se shuru hone wali sticks "safe" maani jaayengi. Koi stick in ke <b>bahar</b> ke IP se chale to app alert degi + ek click mein revoke. Khaali = alert off.</div>
+    <input id="officeIp" placeholder="e.g. 192.168.200., 192.168.1." autocapitalize="off" autocorrect="off"/>
+    <div class="tiny" style="margin-top:4px">Sticks whose IP starts with these are treated as "safe". If a stick runs from an IP <b>outside</b> these, the app alerts you + one-tap revoke. Empty = alert off.</div>
     <div class="row" style="margin-top:12px">
       <button class="muted" id="btnNotify" style="flex:1">&#128276; Enable phone notifications</button>
     </div>
-    <div class="tiny" style="margin-top:4px">App khuli/active rehne par naye transfer, PC fail, aur office-bahar stick ki notification phone par aayegi.</div>
+    <div class="tiny" style="margin-top:4px">While the app is open/active, notifications for new transfers, PC failures and out-of-office sticks come to your phone.</div>
     <div class="tiny" style="margin-top:6px">If the PAT above does not have write access to tpm-devices, paste the tpm-devices token here (the same one the tool uses). This lets Devices clear/delete work from mobile.</div>
+    <div class="sec">
+      <div class="srow"><div><div class="sname">&#128274; App Lock (fingerprint / PIN)</div><div class="tiny" id="lockStateS" style="margin-top:5px">&mdash;</div></div></div>
+      <div class="row" style="margin-top:10px">
+        <button class="blue" id="btnLockPin" style="flex:1">Set / change PIN</button>
+        <button class="green" id="btnLockBio" style="flex:1">Add fingerprint / face</button>
+      </div>
+      <button class="muted" id="btnLockOff" style="width:100%;margin-top:8px">Turn OFF app lock</button>
+      <details class="help"><summary>Info</summary>
+        <div class="tiny">Locks this app on <b>this phone</b>. Set a <b>PIN first</b> (backup), then optionally add <b>fingerprint / face</b>. The app asks to unlock on open and after it has been in the background. KILL ALL, delete and all controls work only after you unlock. Fingerprint uses your phone's own sensor (needs the app opened over https). This protects the app on your phone; it does not change the GitHub token.</div>
+      </details>
+    </div>
     <div class="row" style="margin-top:14px">
       <button class="green" id="btnSave">SAVE &amp; CONNECT</button>
       <button class="muted" id="btnClose">CLOSE</button>
     </div>
-    <details class="help"><summary>Token kaise banaye</summary>
-      <div class="tiny">GitHub &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; sirf is repo pe <b>Contents: Read and write</b>. Ya classic token with <b>repo</b> scope.</div>
+    <details class="help"><summary>How to create a token</summary>
+      <div class="tiny">GitHub &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; on this repo only <b>Contents: Read and write</b>. Or a classic token with <b>repo</b> scope.</div>
     </details>
   </div>
 
@@ -369,12 +400,12 @@
         </div>
         <div id="safeList"></div>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <input id="safeId" placeholder="MAC ya Board ID" autocapitalize="characters" autocorrect="off" style="flex:1.3"/>
-          <input id="safeName" placeholder="Naam (jaise Mera PC)" style="flex:1"/>
+          <input id="safeId" placeholder="MAC or Board ID" autocapitalize="characters" autocorrect="off" style="flex:1.3"/>
+          <input id="safeName" placeholder="Name (e.g. My PC)" style="flex:1"/>
         </div>
         <button class="green" id="btnSafeAdd" style="width:100%;margin-top:8px">&#128737;&#65039;&nbsp; ADD SAFE PC</button>
         <details class="help"><summary>Info</summary>
-          <div class="tiny">Is list ke PC par tool <b>kabhi self-delete nahi hota</b> (stick OFF, galat network, copy stick &mdash; kuch bhi ho), aur <b>safai / Sysprep / partition / uninstall / Auto Pilot / Batch</b> wahan <b>band</b> rehte hain &mdash; aapka data hamesha safe.<br><br><b>MAC / Board ID kahan milega:</b> us PC par tool kholo, Activity Log ki shuru ki line: <b>This PC MAC: ... | Board ID: ...</b>. Koi bhi ek (ya dono) yahan daal do. Board ID kabhi nahi badalta (sabse pakka).<br><br>Tool ye list stick par yaad rakhta hai, isliye internet na ho tab bhi PC safe rehta hai. VM (VMware) ko yahan <b>mat</b> daalo &mdash; wahan poora test chalna chahiye.</div>
+          <div class="tiny">On a PC in this list the tool <b>never self-deletes</b> (stick OFF, wrong network, copied stick &mdash; whatever happens), and <b>cleaning / Sysprep / partition / uninstall / Auto Pilot / Batch</b> are <b>disabled</b> there &mdash; your data is always safe.<br><br><b>Where to find the MAC / Board ID:</b> open the tool on that PC, the first line of the Activity Log: <b>This PC MAC: ... | Board ID: ...</b>. Add either one (or both) here. The Board ID never changes (most reliable).<br><br>The tool remembers this list on the stick, so the PC stays safe even offline. Do <b>not</b> add a VM (VMware) here &mdash; it should run the full test.</div>
         </details>
       </div>
 
@@ -448,12 +479,12 @@
       <div class="kbar"><div id="kbOk" style="background:#00E58A"></div><div id="kbBad" style="background:#FF5D73"></div><div id="kbLeft" style="background:#4DA3FF"></div></div>
       <div id="keyWarn" class="kwarn hide"></div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
-        <span class="tiny" style="flex:1">&#128276; Alert jab bachi keys isse kam hon:</span>
+        <span class="tiny" style="flex:1">&#128276; Alert when remaining keys fall below:</span>
         <input id="keyLow" type="number" min="1" style="width:90px;padding:9px 10px;font-size:14px"/>
         <button class="blue" id="btnKeyLow" style="flex:0 0 auto;padding:9px 14px">Save</button>
       </div>
       <details class="help"><summary>Info</summary>
-        <div class="tiny">Server pool ki keys ki ginti. Master stick (ya Server Pool mode wala PC) har ~3 minute mein yeh ginti bhejta hai. Bachi keys limit se kam hon to yahan <b>laal chetavani</b> aur phone par <b>notification</b> (din mein ek baar) aata hai &mdash; Notifications ON hone chahiye.</div>
+        <div class="tiny">Count of the server pool keys. The master stick (or a PC in Server Pool mode) sends this count every ~3 minutes. If remaining keys fall below the limit, a <b>red warning</b> shows here and a <b>phone notification</b> is sent (once a day) &mdash; Notifications must be ON.</div>
       </details>
     </div>
 
@@ -477,7 +508,7 @@
       </details>
       <div class="sumgrid" id="stkSum"></div>
       <div id="stkVip"></div>
-      <input id="stkSearch" type="text" placeholder="&#128269;  Naam, Stick ID, PC naam ya IP se dhoondho..." autocomplete="off" autocapitalize="off" autocorrect="off"/>
+      <input id="stkSearch" type="text" placeholder="&#128269;  Search by name, Stick ID, PC name or IP..." autocomplete="off" autocapitalize="off" autocorrect="off"/>
       <div class="fchips" id="stkFilters"></div>
       <div class="tiny" id="stkCount" style="margin:2px 2px 0"></div>
       <div id="list"></div>
@@ -485,17 +516,17 @@
       <div class="sec">
         <div class="sname" style="margin-bottom:2px">&#10133; Add a new stick</div>
         <label>Stick ID (from StickID.txt)</label>
-        <input id="newId" placeholder="Stick ID (jaise 7A3C-19F2)" autocapitalize="characters" autocorrect="off"/>
-        <label>Note (kiski stick, optional)</label>
-        <input id="newNote" placeholder="jaise: Rahul ki stick"/>
+        <input id="newId" placeholder="Stick ID (e.g. 7A3C-19F2)" autocapitalize="characters" autocorrect="off"/>
+        <label>Note (whose stick, optional)</label>
+        <input id="newNote" placeholder="e.g. Rahul\u0027s stick"/>
         <button class="accent" id="btnAdd" style="width:100%;margin-top:12px">+ ADD STICK (ON)</button>
       </div>
     </div>
 
     <div class="card hide" id="allocCard">
       <div class="head"><div class="ctitle"><span class="ic">&#128100;</span> <span id="allocTitle">Allocation</span></div></div>
-      <details class="help"><summary>Kya hai?</summary><div class="tiny">Har aadmi ka alag box. Upar naam + total sticks, andar us aadmi ki saari sticks numbered. "blocked" = us aadmi ki jo sticks OFF/revoked hain. Search box mein naam likhke turant dhoondh sakte hain.</div></details>
-      <input id="allocSearch" type="text" placeholder="&#128269;  Naam se dhoondho... (jaise Haroon)" autocomplete="off">
+      <details class="help"><summary>What is this?</summary><div class="tiny">A separate box per person. Name + total sticks on top, that person's sticks numbered inside. "blocked" = that person's sticks that are OFF/revoked. Type a name in the search box to find them instantly.</div></details>
+      <input id="allocSearch" type="text" placeholder="&#128269;  Search by name... (e.g. Haroon)" autocomplete="off">
       <div id="allocList"></div>
     </div>
 
@@ -506,13 +537,13 @@
 
     <div class="card hide" id="xferCard" style="border-color:#22D3EE">
       <div class="head"><div class="ctitle"><span class="ic">&#128228;</span> <span id="xferTitle">Current Transferred Tool</span></div></div>
-      <details class="help"><summary>Kya hai?</summary><div class="tiny">Jab tool ek stick se doosri stick (ya kahin aur) copy hota hai, yahan dikhega: kis MASTER / source stick se copy hua aur ab kaunse naye stick par hai. Naam daal ke "SAVE AS STICK" se use apni list mein add kar lijiye.</div></details>
+      <details class="help"><summary>What is this?</summary><div class="tiny">When the tool is copied from one stick to another (or anywhere), it shows here: which MASTER / source stick it was copied from and which new stick it is on now. Enter a name and use "SAVE AS STICK" to add it to your list.</div></details>
       <div id="xferList"></div>
     </div>
 
     <div class="card hide" id="ipCard" style="border-color:#FF5D73">
       <div class="head"><div class="ctitle"><span class="ic">&#128737;&#65039;</span> <span id="ipTitle">Outside office network</span></div></div>
-      <details class="help"><summary>Kya hai?</summary><div class="tiny">Ye sticks aapke Office IP prefixes ke bahar ke IP se chal rahi hain (Settings mein set kiya hua). Sambhavit chori/misuse - ek click mein REVOKE kar sakte hain, ya is IP ko "safe" maan ke ALLOW kar sakte hain.</div></details>
+      <details class="help"><summary>What is this?</summary><div class="tiny">These sticks are running from an IP outside your Office IP prefixes (set in Settings). Possible theft/misuse - you can REVOKE in one click, or treat this IP as "safe" and ALLOW it.</div></details>
       <div id="ipList"></div>
     </div>
 
@@ -567,7 +598,7 @@
   <div class="unkRow"><button class="muted" id="btnUnkLater" style="background:var(--card2);border:1px solid var(--line2)">Later</button></div></div></div>
 <script>
 const SKEY='tpm_ctrl_cfg';
-let cfg={owner:'',repo:'',branch:'main',path:'control.json',pat:'',devRepo:'',devPat:'',tokenExpiry:'',officeIp:'',notify:false,keyLow:20};
+let cfg={owner:'',repo:'',branch:'main',path:'control.json',pat:'',devRepo:'',devPat:'',tokenExpiry:'',officeIp:'',notify:false,keyLow:20,lockOn:false,pinHash:'',bioId:''};
 function devToken(){ return (cfg.devPat && cfg.devPat.trim()) ? cfg.devPat.trim() : cfg.pat; }
 let data={all:'ON',default:'ON',owners:[],sticks:{},notes:{},roles:{},pw:{},adminpw:'',linkpw:'',log:{},mode:{},netlock:'OFF',netallow:[],anywhere:{},master:{},onlinedrv:{},allowupdate:{},serverpool:'',safepcs:{}};
 let sha=null;
@@ -583,11 +614,11 @@ function save(){ try{ localStorage.setItem(SKEY,JSON.stringify(cfg)); }catch(e){
 function renderTokenWarn(){
   const el=document.getElementById('tokWarn'); if(!el) return;
   let msg='', bg='';
-  if(window._tokDead){ msg='\u26D4 GitHub token kaam nahi kar raha (expired ya revoke). Naya token banaiye aur Settings mein daaliye.'; bg='#B91C1C'; }
+  if(window._tokDead){ msg='\u26D4 GitHub token is not working (expired or revoked). Create a new token and enter it in Settings.'; bg='#B91C1C'; }
   else if(cfg.tokenExpiry){
     try{ const exp=new Date(cfg.tokenExpiry+'T23:59:59'); const days=Math.ceil((exp.getTime()-Date.now())/86400000);
-      if(days<0){ msg='\u26D4 GitHub token '+cfg.tokenExpiry+' ko EXPIRE ho gaya. Naya token banaiye.'; bg='#B91C1C'; }
-      else if(days<=10){ msg='\u26A0\uFE0F GitHub token '+days+' din mein expire hoga ('+cfg.tokenExpiry+'). Naya token bana lijiye.'; bg='#B45309'; }
+      if(days<0){ msg='\u26D4 GitHub token EXPIRED on '+cfg.tokenExpiry+'. Create a new token.'; bg='#B91C1C'; }
+      else if(days<=10){ msg='\u26A0\uFE0F GitHub token expires in '+days+' day(s) ('+cfg.tokenExpiry+'). Create a new token.'; bg='#B45309'; }
     }catch(e){}
   }
   if(msg){ el.textContent=msg; el.style.background=bg; el.style.color='#fff'; el.style.display='block'; } else { el.style.display='none'; }
@@ -650,7 +681,7 @@ function paintAllocation(){
     const q=(($('allocSearch')||{}).value||'').trim().toLowerCase();
     const list=_allocGrp.people.filter(nm=> !q || nm.toLowerCase().indexOf(q)>=0 || _allocGrp.grp[nm].some(id=>id.toLowerCase().indexOf(q)>=0));
     el.innerHTML='';
-    if(list.length===0){ el.innerHTML='<div class="allocEmpty">Koi match nahi mila.</div>'; return; }
+    if(list.length===0){ el.innerHTML='<div class="allocEmpty">No match found.</div>'; return; }
     list.forEach(nm=>{
       const arr=_allocGrp.grp[nm];
       const offN=arr.filter(id=>String(sticks[id]||'ON').toUpperCase()==='OFF').length;
@@ -734,18 +765,18 @@ function renderSticks(){
              off:all.filter(x=>x.st==='OFF').length, online:all.filter(x=>x.online).length, noname:all.filter(x=>!x.name).length, oldrules:all.filter(x=>x.oldRules).length};
   const tile=(f,n,l,col)=>`<div class="sumc ${_stkFilter===f?'sel':''}" data-sf="${f}"><div class="n" style="color:${col}">${n}</div><div class="l">${l}</div></div>`;
   $('stkSum').innerHTML=tile('all',cnt.all,'Total','#EEF2FF')+tile('master',cnt.master,'&#128081; Master','#F5C542')+tile('owner',cnt.owner,'&#11088; Owner','#C4B5FD')+tile('tech',cnt.tech,'Technician','#93C5FD')
-    +tile('online',cnt.online,'&#128994; Online','#00E58A')+tile('off',cnt.off,'&#9940; OFF','#FF8FA3')+tile('noname',cnt.noname,'Bina naam',cnt.noname?'#FF8FA3':'#8E9AC0')+tile('oldrules',cnt.oldrules,'Purane rules',cnt.oldrules?'#FFB020':'#8E9AC0');
+    +tile('online',cnt.online,'&#128994; Online','#00E58A')+tile('off',cnt.off,'&#9940; OFF','#FF8FA3')+tile('noname',cnt.noname,'No name',cnt.noname?'#FF8FA3':'#8E9AC0')+tile('oldrules',cnt.oldrules,'Old rules',cnt.oldrules?'#FFB020':'#8E9AC0');
   $('stkSum').querySelectorAll('[data-sf]').forEach(t=>t.onclick=()=>setStkFilter(t.dataset.sf));
   // ---- Master list + Owner list ----
   const vipBox=(title,arr,col)=>{
-    if(!arr.length) return `<div class="vip"><div class="vh" style="color:${col}">${title} <span class="tiny" style="margin-left:auto">koi nahi</span></div></div>`;
+    if(!arr.length) return `<div class="vip"><div class="vh" style="color:${col}">${title} <span class="tiny" style="margin-left:auto">none</span></div></div>`;
     return `<div class="vip"><div class="vh" style="color:${col}">${title} <span class="pill" style="margin-left:auto;background:rgba(140,160,230,.12);color:var(--ink)">${arr.length}</span></div>`
-      + arr.map(x=>`<div class="vrow"><span class="dot" style="background:${x.online?'#00E58A':(x.d?'#FFB020':'#5A6490')}"></span><span class="vn">${x.name?esc(x.name):'<span style="color:#FF8FA3">naam nahi</span>'}</span><span class="vi">${esc(x.id)}</span></div>`).join('')+`</div>`;
+      + arr.map(x=>`<div class="vrow"><span class="dot" style="background:${x.online?'#00E58A':(x.d?'#FFB020':'#5A6490')}"></span><span class="vn">${x.name?esc(x.name):'<span style="color:#FF8FA3">no name</span>'}</span><span class="vi">${esc(x.id)}</span></div>`).join('')+`</div>`;
   };
   $('stkVip').innerHTML=vipBox('&#128081; MASTER LIST', all.filter(x=>x.isMaster).sort((a,b)=>a.name.localeCompare(b.name)), '#F5C542')
                        +vipBox('&#11088; OWNER LIST', all.filter(x=>x.isOwner).sort((a,b)=>a.name.localeCompare(b.name)), '#C4B5FD');
   // ---- filter chips ----
-  const F=[['all','Sab'],['master','&#128081; Master'],['owner','&#11088; Owner'],['tech','Technician'],['off','OFF'],['online','Online'],['oldtool','Purana tool'],['oldrules','Purane rules'],['noname','Bina naam']];
+  const F=[['all','All'],['master','&#128081; Master'],['owner','&#11088; Owner'],['tech','Technician'],['off','OFF'],['online','Online'],['oldtool','Old tool'],['oldrules','Old rules'],['noname','No name']];
   $('stkFilters').innerHTML=F.map(([f,t])=>`<button class="fchip ${_stkFilter===f?'sel':''}" data-ff="${f}">${t}</button>`).join('');
   $('stkFilters').querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>setStkFilter(b.dataset.ff));
   const sb=$('stkSearch'); if(sb && !sb._wired){ sb._wired=true; sb.addEventListener('input',()=>renderSticks()); }
@@ -758,10 +789,10 @@ function renderSticks(){
   });
   const rank=x=>x.isMaster?0:(x.isOwner?1:(x.st==='OFF'?3:2));
   rows.sort((a,b)=>rank(a)-rank(b) || (a.name?0:1)-(b.name?0:1) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-  $('stkCount').textContent=(rows.length===all.length)?(all.length+' sticks'):(rows.length+' / '+all.length+' sticks dikh rahi hain');
+  $('stkCount').textContent=(rows.length===all.length)?(all.length+' sticks'):(rows.length+' / '+all.length+' sticks shown');
   list.innerHTML='';
   if(all.length===0){ list.innerHTML='<div class="tiny">No sticks yet. Add one below.</div>'; }
-  else if(rows.length===0){ list.innerHTML='<div class="allocEmpty">Koi stick match nahi hui.</div>'; }
+  else if(rows.length===0){ list.innerHTML='<div class="allocEmpty">No sticks match.</div>'; }
   const roleName={full:'Full',technician:'Technician',prep:'Prep only',report:'Report only'};
   rows.forEach(x=>{
     const id=x.id, st=x.st, isOwner=x.isOwner, isMaster=x.isMaster, role=x.role, d=x.d;
@@ -785,8 +816,8 @@ function renderSticks(){
     if(isAnywhere) bd+='<span class="bdg full">&#127760; Anywhere</span>';
     // live line
     let live;
-    if(!d) live='<span style="color:#8FA3C8">&#9675; Abhi tak check-in nahi hua (tool is stick se online nahi chala)</span>';
-    else if(x.online) live=`<span style="color:#00E58A;font-weight:800">&#9679; Online abhi</span> &middot; PC <b>${esc(d.name||'-')}</b>${d.ip?' &middot; '+esc(d.ip):''}`;
+    if(!d) live='<span style="color:#8FA3C8">&#9675; No check-in yet (the tool has not come online from this stick)</span>';
+    else if(x.online) live=`<span style="color:#00E58A;font-weight:800">&#9679; Online now</span> &middot; PC <b>${esc(d.name||'-')}</b>${d.ip?' &middot; '+esc(d.ip):''}`;
     else live=`<span style="color:#FFB020">&#9679; Last seen ${ago(d.lastSeen)}</span> &middot; PC <b>${esc(d.name||'-')}</b>${d.lastSeenText?' &middot; '+esc(d.lastSeenText):''}`;
     let vc='';
     if(d){
@@ -799,10 +830,10 @@ function renderSticks(){
     card.innerHTML=`
       <div class="shead">
         <div style="flex:1;min-width:0">
-          <div class="who ${x.name?'':'noname'}">${x.name?esc(x.name):'&#9888; Naam nahi diya'}</div>
+          <div class="who ${x.name?'':'noname'}">${x.name?esc(x.name):'&#9888; No name set'}</div>
           <div class="sid">${esc(id)}</div>
         </div>
-        <button class="editbtn" data-name="${esc(id)}" title="Naam (kiski stick) badlo">&#9998; Naam</button>
+        <button class="editbtn" data-name="${esc(id)}" title="Change the name (whose stick)">&#9998; Name</button>
         ${isOwner?'':`<button class="toggle ${st==='OFF'?'off':'on'}" data-id="${esc(id)}" title="ON = allowed · OFF = blocked (tool deletes itself)"><span class="knob"></span></button>`}
       </div>
       <div class="badges">${bd}</div>
@@ -855,12 +886,12 @@ function renderKeys(arr){
   const w=$('keyWarn');
   if(Number(k.left)<low){
     w.classList.remove('hide');
-    w.innerHTML='&#9888;&#65039; Sirf <b>'+k.left+'</b> key bachi hain (limit '+low+') &mdash; nayi keys Window Key Uploader se server pool mein daaliye.';
+    w.innerHTML='&#9888;&#65039; Only <b>'+k.left+'</b> keys left (limit '+low+') &mdash; add new keys to the server pool from the Window Key Uploader.';
     const day=new Date().toISOString().slice(0,10);
-    markOrNotify(false,'keyslow:'+day+':'+low,'🔑 Keys kam hain','Server pool mein sirf '+k.left+' Windows key bachi hain (limit '+low+').');
+    markOrNotify(false,'keyslow:'+day+':'+low,'🔑 Keys running low','Only '+k.left+' Windows keys left in the server pool (limit '+low+').');
   } else { w.classList.add('hide'); }
 }
-if($('btnKeyLow')) $('btnKeyLow').onclick=()=>{ const v=parseInt($('keyLow').value,10); if(!(v>0)){ alert('Sahi number daaliye (jaise 20).'); return; } cfg.keyLow=v; save(); renderKeys(_lastDevices); setStatus('Key alert limit: '+v); };
+if($('btnKeyLow')) $('btnKeyLow').onclick=()=>{ const v=parseInt($('keyLow').value,10); if(!(v>0)){ alert('Enter a valid number (e.g. 20).'); return; } cfg.keyLow=v; save(); renderKeys(_lastDevices); setStatus('Key alert limit: '+v); };
 
 // Default MODE for this stick (owner locks it): '' = manual, 'autopilot' = AutoPilot (No-Sysprep combo),
 // 'sysprep' = AutoPilot - Sysprep (TRCC). The tool locks the stick to this mode AND runs it by itself on
@@ -893,7 +924,7 @@ async function setRole(id,role){
   render(); await commit('role '+id+'='+role);
 }
 // Activity Log visibility for THIS stick: eye = visible, 🙈 = hidden.
-// Owner chooses which workers see the Activity Log; others ka log hidden rahega.
+// Owner chooses which workers see the Activity Log; others keep it hidden.
 async function toggleLog(id){
   if(!data.log) data.log={};
   const hidden=String(data.log[id]||'ON').toUpperCase()==='OFF';
@@ -1025,7 +1056,7 @@ function startCountdown(sec){
     const frac = Math.max(t,0)/total;
     ring.style.strokeDashoffset = String(C*(1-frac));
     if(t>0){ ring.style.stroke='#15E08A'; lbl.textContent='Tool is launching… '+t+'s'; }
-    else   { ring.style.stroke='#5AA9FF'; num.textContent='✓'; lbl.textContent='PCs ab tak launch ho chuke honge ✅'; }
+    else   { ring.style.stroke='#5AA9FF'; num.textContent='✓'; lbl.textContent='PCs should have launched by now ✅'; }
   };
   if(_timerIv) clearInterval(_timerIv);
   draw();
@@ -1347,7 +1378,7 @@ $('btnSave').onclick=async()=>{
   catch(e){ alert(e.message); }
 };
 $('btnClose').onclick=()=>{ if(cfg.owner&&cfg.repo&&cfg.pat){ showSetup(false); } };
-$('btnGear').onclick=()=>{ $('owner').value=cfg.owner; $('repo').value=cfg.repo; $('branch').value=cfg.branch; $('path').value=cfg.path; $('pat').value=cfg.pat; $('devRepo').value=cfg.devRepo||''; try{ $('tokExp').value=cfg.tokenExpiry||''; }catch(e){} try{ $('officeIp').value=cfg.officeIp||''; }catch(e){} $('devPat').value=cfg.devPat||''; try{ updateNotifyBtn(); }catch(e){} showSetup(true); };
+$('btnGear').onclick=()=>{ try{ renderLockState(); }catch(e){} $('owner').value=cfg.owner; $('repo').value=cfg.repo; $('branch').value=cfg.branch; $('path').value=cfg.path; $('pat').value=cfg.pat; $('devRepo').value=cfg.devRepo||''; try{ $('tokExp').value=cfg.tokenExpiry||''; }catch(e){} try{ $('officeIp').value=cfg.officeIp||''; }catch(e){} $('devPat').value=cfg.devPat||''; try{ updateNotifyBtn(); }catch(e){} showSetup(true); };
 if($('btnNotify')) $('btnNotify').onclick=toggleNotify;
 try{ updateNotifyBtn(); }catch(e){}
 // auto-refresh every 60s so transfers / security alerts arrive without tapping (app open/active)
@@ -1377,16 +1408,16 @@ function fmtSafeId(k){ return k.length===12 ? k.match(/.{2}/g).join('-') : k; }
 function renderSafePcs(){
   const el=$('safeList'), stt=$('safeState'); if(!el) return;
   const m=(data&&data.safepcs)||{}; const keys=Object.keys(m);
-  stt.innerHTML = keys.length ? '<span class="pill on">'+keys.length+' SAFE PC id &mdash; in par kabhi delete / safai nahi</span>' : '<span class="pill" style="background:rgba(148,163,184,.18);color:#CBD5E1">Koi Safe PC nahi</span>';
+  stt.innerHTML = keys.length ? '<span class="pill on">'+keys.length+' SAFE PC id &mdash; never deleted / cleaned on these</span>' : '<span class="pill" style="background:rgba(148,163,184,.18);color:#CBD5E1">No Safe PC</span>';
   el.innerHTML = keys.map(k=>`<div class="vrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:8px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)">
       <span style="font-size:16px">&#128737;&#65039;</span>
-      <div style="flex:1;min-width:0"><div style="font-weight:800">${esc(m[k]||'(naam nahi)')}</div><div class="tiny" style="font-family:ui-monospace,Menlo,Consolas,monospace">${esc(fmtSafeId(k))} &middot; ${k.length===12?'MAC':'Board ID'}</div></div>
-      <button class="iconbtn x" data-safedel="${esc(k)}" title="Safe list se hatao">&times;</button></div>`).join('');
-  el.querySelectorAll('[data-safedel]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.safedel; if(!confirm((m[k]||k)+' ko SAFE list se hatana hai?\nIske baad is PC par normal rules (delete / safai) lagenge.')) return; delete data.safepcs[k]; render(); await commit('safepc remove '+k); });
+      <div style="flex:1;min-width:0"><div style="font-weight:800">${esc(m[k]||'(no name)')}</div><div class="tiny" style="font-family:ui-monospace,Menlo,Consolas,monospace">${esc(fmtSafeId(k))} &middot; ${k.length===12?'MAC':'Board ID'}</div></div>
+      <button class="iconbtn x" data-safedel="${esc(k)}" title="Remove from Safe list">&times;</button></div>`).join('');
+  el.querySelectorAll('[data-safedel]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.safedel; if(!confirm('Remove '+(m[k]||k)+' from the SAFE list?\nAfter this, normal rules (delete / cleaning) apply on this PC.')) return; delete data.safepcs[k]; render(); await commit('safepc remove '+k); });
 }
 if($('btnSafeAdd')) $('btnSafeAdd').onclick=async()=>{
   const k=normSafeId($('safeId').value), n=($('safeName').value||'').trim();
-  if(!(k.length===12 || k.length>=16)){ alert('Sahi MAC (12 akshar, jaise 3C-7C-3F-12-AB-90) ya Board ID daaliye.'); return; }
+  if(!(k.length===12 || k.length>=16)){ alert('Enter a valid MAC (12 characters, e.g. 3C-7C-3F-12-AB-90) or Board ID.'); return; }
   if(!data.safepcs) data.safepcs={};
   data.safepcs[k]=n||'Safe PC'; $('safeId').value=''; $('safeName').value='';
   render(); await commit('safepc add '+k);
@@ -1484,7 +1515,7 @@ function renderTransferred(list){
         +'<div class="tiny" style="margin-top:4px">'+esc(d.name||'PC')+(d.user?' · '+esc(d.user):'')+(d.ip?' · '+esc(d.ip):'')+'</div>'
         +'<div class="tiny">'+unkStateText(d)+(d.lastSeen?' · '+ago(d.lastSeen):'')+'</div>';
       if(!known){
-        h+='<div style="margin-top:8px"><input type="text" class="xferName" placeholder="Is naye stick ka naam (jaise Haroon-5)" autocomplete="off"></div>'
+        h+='<div style="margin-top:8px"><input type="text" class="xferName" placeholder="Name for this new stick (e.g. Haroon-5)" autocomplete="off"></div>'
           +'<div class="unkRow"><button class="unkAdd xferSave">&#128190; SAVE AS STICK</button><button class="unkBlk xferBlk">BLOCK</button><button class="unkDel xferDel">DELETE</button></div>';
       }
       div.innerHTML=h;
@@ -1556,13 +1587,13 @@ function updateNotifyBtn(){
   else { b.innerHTML='&#128276; Enable phone notifications'; b.style.background=''; }
 }
 async function toggleNotify(){
-  if(!notifSupported()){ alert('Is browser mein notifications support nahi hai.'); return; }
+  if(!notifSupported()){ alert('This browser does not support notifications.'); return; }
   if(cfg.notify && Notification.permission==='granted'){ cfg.notify=false; save(); updateNotifyBtn(); return; }
   try{
     const p=await Notification.requestPermission();
     cfg.notify=(p==='granted'); save(); updateNotifyBtn();
-    if(cfg.notify){ showNotif('TPM', 'Notifications ON - naye transfer / PC fail / security alert yahan aayenge.'); }
-    else alert('Permission nahi mili. Browser/phone settings mein is site ke liye notifications allow kijiye.');
+    if(cfg.notify){ showNotif('TPM', 'Notifications ON - new transfers / PC failures / security alerts will appear here.'); }
+    else alert('Permission denied. Allow notifications for this site in your browser/phone settings.');
   }catch(e){ alert('Notification error: '+e.message); }
 }
 async function showNotif(title, body){
@@ -1630,7 +1661,7 @@ async function unkBlock(id){
 }
 async function unkDelete(id,state){
   id=String(id).toUpperCase();
-  if(!confirm(id+' \u2014 DELETE from this alert list?\n(Stick ko block NAHI karega - sirf alert se hata dega.)')) return;
+  if(!confirm(id+' \u2014 DELETE from this alert list?\n(Does NOT block the stick - only removes it from the alert.)')) return;
   try{ await deleteUnknownFile(id); }catch(e){}
   try{ await deleteDeviceFile(id); }catch(e){}
   _unkList=_unkList.filter(d=>d.stickId!==id); showUnkPopup(_unkList.filter(d=>!_unkSnooze[d.stickId])); checkUnregistered();
@@ -1639,8 +1670,49 @@ $('btnUnkLater').onclick=()=>{ _unkList.forEach(d=>{ _unkSnooze[d.stickId]=true;
 $('btnUnkOpen').onclick=()=>{ _unkSnooze={}; showUnkPopup(_unkList); };
 setInterval(()=>{ try{ if(document.visibilityState==='visible' && cfg.devRepo && data && !$('unkBack').classList.contains('show')) refreshDevices(); }catch(e){} }, 90000);
 
+// ================= APP LOCK (biometric + PIN) =================
+function abToB64u(buf){ let s=btoa(String.fromCharCode.apply(null,new Uint8Array(buf))); return s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64uToAb(b){ let s=String(b).replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; const bin=atob(s); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return a.buffer; }
+function randBuf(n){ const a=new Uint8Array(n); crypto.getRandomValues(a); return a; }
+function bioSupported(){ return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create); }
+function lockEnabled(){ return !!(cfg.lockOn && (cfg.pinHash || cfg.bioId)); }
+let _unlocked=false, _hidAt=0;
+async function registerBio(){
+  if(!bioSupported()){ alert('This phone/browser does not support fingerprint unlock here. The PIN will be used.\n(Fingerprint needs the app opened over https.)'); return false; }
+  try{
+    const cred=await navigator.credentials.create({publicKey:{ challenge:randBuf(32), rp:{name:'Taufique Control'},
+      user:{id:randBuf(16),name:'owner',displayName:'Owner'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}, timeout:60000, attestation:'none' }});
+    cfg.bioId=abToB64u(cred.rawId); save(); return true;
+  }catch(e){ alert('Could not set up fingerprint: '+e.message+'\nThe PIN will still work.'); return false; }
+}
+async function unlockBio(){
+  if(!cfg.bioId || !bioSupported()) return false;
+  try{ await navigator.credentials.get({publicKey:{ challenge:randBuf(32), allowCredentials:[{type:'public-key',id:b64uToAb(cfg.bioId)}], userVerification:'required', timeout:60000 }}); return true; }
+  catch(e){ return false; }
+}
+function showLock(onOk){
+  const back=$('lockBack'); if(!back){ if(onOk) onOk(); return; }
+  let cb=onOk; const done=()=>{ back.classList.remove('show'); _unlocked=true; if(cb){ const f=cb; cb=null; f(); } };
+  $('lockBio').style.display = cfg.bioId ? 'block':'none';
+  $('lockPinWrap').style.display = cfg.pinHash ? 'block':'none';
+  $('lockErr').textContent=''; $('lockPin').value='';
+  back.classList.add('show');
+  $('lockBio').onclick=async()=>{ $('lockErr').style.color='#8FA3C8'; $('lockErr').textContent='Waiting for fingerprint…'; const ok=await unlockBio(); if(ok){ done(); } else { $('lockErr').style.color='#FF8FA3'; $('lockErr').textContent='Fingerprint failed — use your PIN.'; } };
+  $('lockPinBtn').onclick=async()=>{ const h=await sha256hex(($('lockPin').value||'').trim()); if(h===cfg.pinHash){ done(); } else { $('lockErr').style.color='#FF8FA3'; $('lockErr').textContent='Wrong PIN.'; $('lockPin').value=''; } };
+  if(cfg.bioId){ setTimeout(async()=>{ if(!_unlocked){ const ok=await unlockBio(); if(ok) done(); } },350); }
+}
+function renderLockState(){ const s=$('lockStateS'); if(!s) return; s.innerHTML = lockEnabled() ? '<span class="pill on">ON &mdash; '+(cfg.bioId?'fingerprint + PIN':'PIN only')+'</span>' : '<span class="pill off">OFF &mdash; anyone can open this app</span>'; }
+if($('btnLockPin')) $('btnLockPin').onclick=async()=>{ const p=prompt('Set a 4-8 digit PIN to open the app:',''); if(p===null) return; const v=p.trim(); if(!/^[0-9]{4,8}$/.test(v)){ alert('Use 4 to 8 digits.'); return; } cfg.pinHash=await sha256hex(v); cfg.lockOn=true; save(); renderLockState(); alert('PIN set — app lock is ON.'); };
+if($('btnLockBio')) $('btnLockBio').onclick=async()=>{ if(!cfg.pinHash){ alert('Set a PIN first — it is the backup for when fingerprint does not work.'); return; } const ok=await registerBio(); renderLockState(); if(ok) alert('Fingerprint / face added.'); };
+if($('btnLockOff')) $('btnLockOff').onclick=async()=>{ if(!lockEnabled()){ alert('App lock is already off.'); return; } const p=prompt('Enter your PIN to turn OFF app lock:',''); if(p===null) return; const h=await sha256hex((p||'').trim()); if(h!==cfg.pinHash){ alert('Wrong PIN.'); return; } cfg.lockOn=false; cfg.pinHash=''; cfg.bioId=''; save(); renderLockState(); alert('App lock turned OFF.'); };
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ _hidAt=Date.now(); } else if(document.visibilityState==='visible'){ if(lockEnabled() && _unlocked && _hidAt && (Date.now()-_hidAt>60000)){ _unlocked=false; showLock(function(){}); } } });
+
 load();
-if(cfg.owner&&cfg.repo&&cfg.pat){ showSetup(false); refresh(); } else { showSetup(true); }
+try{ renderLockState(); }catch(e){}
+function startApp(){ if(cfg.owner&&cfg.repo&&cfg.pat){ showSetup(false); refresh(); } else { showSetup(true); } }
+if(lockEnabled()){ showLock(startApp); } else { startApp(); }
 if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
 </script>
 </body>
