@@ -89,7 +89,9 @@
   },
   "allowupdate": {},
   "serverpool": "",
-  "safepcs": {},
+  "safepcs": {
+    "BCFCE7199589": "TAUFIQUE-PC"
+  },
   "auto": {
     "AA66D2E2": "ON",
     "EC5D3464": "ON"
