@@ -89,6 +89,9 @@
   },
   "allowupdate": {},
   "serverpool": "",
+  "safepcs": {
+    "BCFCE7199589": "TUF GAMING B760-PLUS WIFI"
+  },
   "auto": {
     "AA66D2E2": "ON",
     "EC5D3464": "ON"
