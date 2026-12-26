@@ -88,7 +88,8 @@
     "AA66D2E2": "ON",
     "50B13683": "ON",
     "C6D6BFE6": "ON",
-    "AD30C7BF": "ON"
+    "AD30C7BF": "ON",
+    "SERVER-192.168.200.34": "ON"
   },
   "onlinedrv": {
     "AD30C7BF": false
